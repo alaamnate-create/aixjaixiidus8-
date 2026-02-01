@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>إلى شهد ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{
+  height:100vh;overflow:hidden;
+  background:linear-gradient(45deg,#ffd1dc,#ffe6ee)
+}
+.screen{
+  position:absolute;width:100%;height:100%;
+  display:flex;justify-content:center;align-items:center
+}
+#screen2{display:none;background:linear-gradient(45deg,#ffb3c6,#ffd6e0)}
+.card{
+  background:rgba(255,255,255,.35);
+  padding:35px;border-radius:25px;
+  width:380px;text-align:center;
+  box-shadow:0 0 25px rgba(0,0,0,.2)
+}
+#videoBox{
+  width:260px;margin:0 auto 20px;
+  border-radius:15px;overflow:hidden
+}
+#videoBox video{width:100%}
+#text{
+  font-size:26px;line-height:2;
+  color:#c9184a;min-height:180px;
+  white-space:pre-line
+}
+button{
+  padding:12px 28px;font-size:20px;
+  border-radius:30px;border:none;
+  margin:15px;cursor:pointer
+}
+#yes{background:#fff;color:#c9184a}
+#no{background:rgba(0,0,0,.4);color:#fff}
+
+/* القلب النهائي */
+#heartBox{
+  width:260px;height:260px;
+  clip-path:path("M130 35
+  C130 0,0 0,0 85
+  C0 160,130 210,130 260
+  C130 210,260 160,260 85
+  C260 0,130 0,130 35 Z");
+  overflow:hidden;
+  animation:beat 1.4s infinite;
+  box-shadow:0 0 35px rgba(255,0,80,.6)
+}
+#heartBox img{width:100%;height:100%;object-fit:cover}
+@keyframes beat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.05)}
+  40%{transform:scale(1)}
+  60%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- الشاشة الأولى -->
+<div class="screen" id="screen1">
+  <div class="card">
+    <div id="videoBox">
+      <video autoplay muted loop>
+        <source src="bg.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div id="text">تحبيني لو لا؟ 💔</div>
+
+    <button id="yes">نعم 😳</button>
+    <button id="no">لا 🙄</button>
+  </div>
+</div>
+
+<!-- الشاشة الثانية -->
+<div class="screen" id="screen2">
+  <div id="heartBox">
+    <img src="hanna.jpg">
+  </div>
+</div>
+
+<audio id="voice" src="voice.mp3"></audio>
+
+<script>
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const text=document.getElementById("text");
+const voice=document.getElementById("voice");
+const videoBox=document.getElementById("videoBox");
+const screen1=document.getElementById("screen1");
+const screen2=document.getElementById("screen2");
+
+let step=0;
+let noCount=0;
+
+const poem=[
+{t:0,l:"شَهْدُ…"},
+{t:3,l:"يا فائضَ الحُسنِ الذي"},
+{t:6,l:"أربكَ المعاني"},
+{t:9,l:"وأتعبَ البلاغةَ"},
+{t:12,l:"حين حاولتُ أن أصفكِ"},
+{t:18,l:""},
+{t:20,l:"أنا لا أقول أحبكِ"},
+{t:24,l:"لأن الحبَّ"},
+{t:27,l:"كلمةٌ قصيرة"},
+{t:30,l:"لا تسعُ هذا الخراب الجميل"},
+{t:35,l:"الذي صنعتِه في قلبي"},
+{t:41,l:""},
+{t:43,l:"أنتِ بدايةُ الرجفة"},
+{t:47,l:"ونهايتُها"},
+{t:50,l:"أنتِ السؤالُ"},
+{t:53,l:"حين تعجزُ الإجابة"},
+{t:57,l:"والصمتُ"},
+{t:60,l:"حين يخونُ الكلام"},
+{t:66,l:""},
+{t:68,l:"أحبكِ حُبًّا"},
+{t:72,l:"لو أُلقيَ على الجبالِ"},
+{t:76,l:"لانحنت"},
+{t:82,l:""},
+{t:84,l:"شهدُ…"},
+{t:87,l:"أنا رجلٌ"},
+{t:90,l:"كلما ناداكِ"},
+{t:94,l:"نسيَ اسمه"},
+{t:100,l:""},
+{t:102,l:"أعشقكِ"},
+{t:105,l:"عشقَ من لا يطلبُ نجاة"},
+{t:110,l:"ولا يفاوضُ على قلبه"},
+{t:116,l:""},
+{t:118,l:"إن قالوا لي: ما الوطن؟"},
+{t:123,l:"قلتُ: شهد"},
+{t:128,l:""},
+{t:130,l:"وإن غبتِ"},
+{t:133,l:"اختلَّ اتجاهُ الزمن"},
+{t:137,l:"وإن حضرتِ"},
+{t:140,l:"صار الكونُ"},
+{t:143,l:"أصغر من كفّيكِ 🤍"}
+];
+
+no.onmouseover=()=>{
+  no.style.transform=`translate(${Math.random()*300-150}px,${Math.random()*200-100}px)`
+};
+
+no.onclick=()=>{
+  noCount++;
+  if(noCount===1) text.innerText="ليش ما تحبيني؟ 😔";
+  else if(noCount===2) text.innerText="ترى قلبي ما يتحمّل هالجواب…";
+  else text.innerText="واضح راح أحبچ أكثر غصب عن قلبي 😌❤️";
+};
+
+yes.onclick=()=>{
+  step++;
+  if(step===1) text.innerText="متأكدة؟";
+  else if(step===2) text.innerText="صدك تحبيني؟";
+  else if(step===3) text.innerText="تعشقيني؟ ❤️";
+  else startPoem();
+};
+
+function startPoem(){
+  yes.style.display="none";
+  no.style.display="none";
+  videoBox.style.display="none"; // اختفاء الفيديو
+  text.innerText="";
+  voice.play();
+
+  poem.forEach((p,i)=>{
+    setTimeout(()=>{
+      text.innerText+=p.l+"\n";
+      if(i===poem.length-1){
+        setTimeout(()=>{
+          screen1.style.display="none";
+          screen2.style.display="flex";
+        },1200);
+      }
+    },p.t*1000);
+  });
+}
+</script>
+
+</body>
+</html>
